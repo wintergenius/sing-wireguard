@@ -34,12 +34,12 @@ const defaultNIC tcpip.NICID = 1
 
 const (
 	// Low-memory TCP buffer bounds for memory-constrained environments such as
-	// iOS Network Extensions. gVisor advertises roughly half of the receive
-	// buffer as TCP RWIN, so a 256 KiB ceiling keeps WAN throughput practical
-	// while preventing slow readers from retaining megabytes per connection.
+	// Android/iOS low-memory builds. gVisor advertises roughly half of the receive
+	// buffer as TCP RWIN (~256 KiB at 512 KiB max), preserving WAN BDP while
+	// preventing slow readers from retaining megabytes per connection.
 	lowMemoryTCPBufferMin     = 4 << 10
 	lowMemoryTCPBufferDefault = 32 << 10
-	lowMemoryTCPBufferMax     = 256 << 10
+	lowMemoryTCPBufferMax     = 512 << 10
 )
 
 func useLowMemoryTCPBuffers() bool {

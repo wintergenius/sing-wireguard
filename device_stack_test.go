@@ -35,8 +35,8 @@ func TestStackDeviceTCPBufferBounds(t *testing.T) {
 		wantRcv := tcpip.TCPReceiveBufferSizeRangeOption{Min: tcp.MinBufferSize, Default: tcp.DefaultReceiveBufferSize, Max: tcp.MaxBufferSize}
 		wantSnd := tcpip.TCPSendBufferSizeRangeOption{Min: tcp.MinBufferSize, Default: tcp.DefaultSendBufferSize, Max: tcp.MaxBufferSize}
 		if lowMem {
-			wantRcv = tcpip.TCPReceiveBufferSizeRangeOption{Min: lowMemoryTCPBufferMin, Default: lowMemoryTCPBufferDefault, Max: lowMemoryTCPBufferMax}
-			wantSnd = tcpip.TCPSendBufferSizeRangeOption{Min: lowMemoryTCPBufferMin, Default: lowMemoryTCPBufferDefault, Max: lowMemoryTCPBufferMax}
+			wantRcv = tcpip.TCPReceiveBufferSizeRangeOption{Min: 4 << 10, Default: 32 << 10, Max: 512 << 10}
+			wantSnd = tcpip.TCPSendBufferSizeRangeOption{Min: 4 << 10, Default: 32 << 10, Max: 512 << 10}
 		}
 
 		var gotRcv tcpip.TCPReceiveBufferSizeRangeOption
